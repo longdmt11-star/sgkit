@@ -1,0 +1,17 @@
+{
+  "name": "Singapore English Kit",
+  "short_name": "SG English",
+  "description": "Luyện giao tiếp tiếng Anh cho lớp chính sách nguồn nhân lực chất lượng cao tại Singapore, 12–23/12/2026.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#c8102e",
+  "theme_color": "#c8102e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

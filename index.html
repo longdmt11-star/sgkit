@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singapore English Kit</title>
+<meta name="description" content="Luyện giao tiếp tiếng Anh cho đoàn công chức Hà Nội học lớp chính sách nguồn nhân lực chất lượng cao tại Singapore, 12–23/12/2026.">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SG English">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE everyday study companion, calm and confident
+   IDEA a boarding pass and travel wallet HAN to SIN
+   COLOUR white ground, ink, Singapore red lead, deep sea teal support
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro (bundled for offline) */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16181b;--mut:#5d636b;--red:#c8102e;--redbg:#c8102e;--sea:#0b5d63;--pan:#f4f5f6;--rule:#e1e3e6}
+@media (prefers-color-scheme:dark){:root{--bg:#121416;--ink:#eef0f2;--mut:#a3aab2;--red:#ff5a6e;--redbg:#8f0c22;--sea:#5cc3c9;--pan:#1c1f22;--rule:#2c3035}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",-apple-system,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.pass{background:var(--redbg);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 0 0}
+.pass .wrap{display:grid;gap:14px;padding-bottom:18px}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:12px}
+.code{font-weight:800;font-size:clamp(40px,11vw,56px);line-height:.9;letter-spacing:-.03em}
+.city{font-size:13px;opacity:.85}
+.plane{height:40px;width:100%;align-self:center}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.meta b{display:block;font-size:17px}
+.stub{background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;padding:14px 0 4px;position:relative}
+.stub::before{content:"";position:absolute;left:24px;right:24px;top:0;border-top:2px dashed var(--rule)}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 10px;-webkit-overflow-scrolling:touch}
+.d{flex:none;scroll-snap-align:center;width:52px;height:64px;border-radius:12px;border:1px solid var(--rule);background:var(--pan);display:grid;place-items:center;align-content:center;gap:0;font-size:13px;color:var(--mut)}
+.d b{font-size:19px;color:var(--ink)}
+.d.done{background:color-mix(in srgb,var(--sea) 18%,var(--pan));border-color:var(--sea)}
+.d.today{outline:2px solid var(--red);outline-offset:1px}
+.d.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.d.sel b{color:var(--bg)}
+.d .bar{width:30px;height:4px;border-radius:2px;background:var(--rule);overflow:hidden;margin-top:4px}.d .bar i{display:block;height:100%;background:var(--sea)}
+
+main{padding:8px 0 96px}
+.view{display:none}.view.on{display:block}
+.sec{margin:18px 0 10px;font-size:22px}
+.lead{color:var(--mut);margin:4px 0 14px;font-size:15px}
+.note{font-size:14px;color:var(--mut);margin:8px 0}
+.phase{display:inline-block;font-size:13px;font-weight:600;color:var(--sea);margin-bottom:4px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--rule)}
+.task input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:8px;margin:0;display:grid;place-items:center;cursor:pointer}
+.task input:checked{background:var(--sea);border-color:var(--sea)}
+.task input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.task label{cursor:pointer;flex:1}
+.task.ok label{color:var(--mut);text-decoration:line-through}
+.task .del{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:0 4px;min-height:26px}
+.tip{background:var(--pan);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px}
+.tip b{color:var(--red)}
+.go{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--sea);font-weight:600;padding:8px 0;min-height:44px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.inp{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);width:100%}
+
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:8px 0 4px}
+.prof label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.rate select{font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);padding:8px 10px;max-width:100%}
+details.box{border:1px solid var(--rule);border-radius:14px;padding:4px 14px;margin:10px 0}
+details.box summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--rule);background:var(--pan);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ph p{margin:0}.ph small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ph.long p{font-size:15px}
+.prc{width:44px;height:44px;border-radius:50%;border:2px solid var(--sea);background:none;color:var(--sea);display:grid;place-items:center;padding:0}
+.prc svg,.say svg{width:20px;height:20px}
+.best{font-size:12px;font-weight:700;color:var(--sea);margin-left:6px}
+.say{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;padding:0}
+.say.on{background:var(--sea)}
+.rate{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);margin:6px 0;flex-wrap:wrap}
+
+.card{min-height:230px;border-radius:20px;background:var(--sea);color:#fff;padding:22px;display:grid;align-content:space-between;gap:16px;border:0;width:100%;text-align:left;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff;opacity:.07}
+.card .g{font-size:13px;opacity:.85}
+.card .w{font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.15}
+.card .a{font-size:clamp(19px,5.4vw,24px);font-weight:600;color:#ffe08a}
+.card .h{font-size:13px;opacity:.8}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.btn{border:1px solid var(--rule);background:var(--pan);border-radius:12px;padding:12px 8px;min-height:48px;font-weight:600;font-size:15px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ok{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.live{background:var(--red);color:#fff;border-color:var(--red)}
+.cnt{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:10px 0 0}
+.vlist{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.vlist td{padding:8px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vlist td.k{width:28px;color:var(--sea);font-weight:800}
+
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0}
+.who{font-size:13px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--pan);white-space:nowrap;margin-top:2px}
+.line.me .who{background:var(--red);color:#fff}
+.line p{margin:0}
+.hid{filter:blur(6px);-webkit-user-select:none;user-select:none;cursor:pointer}
+.bubble{background:var(--pan);border-radius:14px;padding:10px 12px}
+.line.me .bubble{background:color-mix(in srgb,var(--red) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.dots{display:flex;gap:4px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1px solid var(--rule);background:var(--pan);font-weight:600;font-size:14px;padding:0}
+.dots button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.sk .lbl{font-size:13px;color:var(--mut);grid-column:2;text-align:right}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:8px 0 6px}
+.big div{background:var(--pan);border-radius:14px;padding:12px}
+.big b{display:block;font-size:clamp(24px,7vw,32px);font-weight:800;color:var(--sea);line-height:1.1}
+.big span{font-size:13px;color:var(--mut)}
+.seg{display:flex;gap:6px;margin:6px 0}
+
+.ref details.r{border-bottom:1px solid var(--rule)}
+.ref details.r>summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+.ref details.r>summary::-webkit-details-marker{display:none}
+.ref details.r>summary::after{content:"+";font-size:22px;color:var(--red);font-weight:400}
+.ref details.r[open]>summary::after{content:"–"}
+.ref .in{padding:0 0 16px;font-size:15px}
+.ref .in p{margin:0 0 10px}
+.ref .in ul{margin:0 0 10px;padding-left:20px}.ref .in li{margin:4px 0}
+.ref table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 10px}
+.ref td,.ref th{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--rule)}
+.ref th{color:var(--mut);font-weight:600;font-size:13px}
+.ref a{color:var(--sea);overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ref table.law{min-width:860px}.ref table.law td{font-size:13px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:8px 0 6px;min-height:60px;font-size:11px;color:var(--mut);white-space:nowrap}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--red);font-weight:600}
+
+.sheet{position:fixed;inset:0;z-index:10;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--bg);width:100%;max-width:760px;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px))}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tgt{font-size:clamp(19px,5vw,23px);font-weight:600;line-height:1.4;margin:12px 0;padding:14px;border-radius:14px;background:var(--pan)}
+.tgt .ok{color:var(--sea)}.tgt .bad{color:var(--red);text-decoration:underline wavy;text-underline-offset:4px}
+.sh .row{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}
+.sh label.btn{display:grid;place-items:center;text-align:center;cursor:pointer}
+.sh textarea{width:100%;min-height:84px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--pan);color:var(--ink);margin-top:6px;resize:vertical}
+.step{font-weight:700;margin:16px 0 4px;font-size:15px}
+.step span{color:var(--mut);font-weight:400}
+.mine audio,.mine video{width:100%;margin-top:8px}
+.mine video{max-height:180px;border-radius:12px;background:#000}
+.score{display:flex;align-items:baseline;gap:12px;margin:12px 0 4px}
+.score b{font-size:44px;font-weight:800;line-height:1}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 6px 18px rgb(0 0 0/.25);display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast button{border:0;background:var(--red);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.install{background:color-mix(in srgb,var(--sea) 12%,var(--bg));border:1px solid var(--sea);border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:14px}
+.install b{color:var(--sea)}
+.install ol{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+
+<header class="pass">
+ <div class="wrap">
+  <div class="route">
+   <div><div class="code">HAN</div><div class="city">Hà Nội</div></div>
+   <svg class="plane" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 Q100 -6 196 30" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="5 6"/><g transform="translate(92 6) rotate(8)"><path d="M0 8 L22 6 L30 0 L33 1 L28 7 L40 6 Q44 8 40 10 L28 10 L33 16 L30 17 L22 11 L0 10 Z" fill="#fff"/></g></svg>
+   <div style="text-align:right"><div class="code">SIN</div><div class="city">Singapore</div></div>
+  </div>
+  <div class="meta">
+   <div>Khởi hành<b>12/12/2026</b></div>
+   <div>Trở về<b>23/12/2026</b></div>
+   <div>Lớp<b>Chính sách NNL chất lượng cao</b></div>
+  </div>
+ </div>
+ <div class="stub"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 id="cd" style="font-size:20px">Ngày luyện</h2><span id="pct" style="font-size:14px;color:var(--mut);white-space:nowrap"></span></div>
+  <div class="days" id="days"></div>
+ </div></div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-today">
+ <div class="install" id="installTip" hidden><b>Cài app lên iPhone:</b> chạm nút <b>Chia sẻ</b> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> ở thanh dưới Safari → cuộn xuống chọn <b>Thêm vào MH chính</b> → <b>Thêm</b>. Sau đó mở app bằng biểu tượng “SG English”, dùng được cả khi không có mạng. <button class="go" id="installX" style="min-height:32px;padding:0">Ẩn</button></div>
+ <div class="phase" id="tPhase"></div>
+ <h1 id="tTitle" style="font-size:clamp(26px,7vw,36px)"></h1>
+ <p class="lead" id="tLead"></p>
+ <div id="tasks"></div>
+ <form class="addrow" id="addTask"><input class="inp" id="addTaskIn" placeholder="Thêm việc của riêng tôi cho ngày này" maxlength="200"><button class="btn ok" style="padding:10px 16px">Thêm</button></form>
+ <div class="tip" id="tTip"></div>
+</section>
+
+<section class="view" id="v-phr">
+ <h1 style="font-size:clamp(26px,7vw,36px)">Mẫu câu</h1>
+ <p class="lead">Nút đỏ: nghe giọng đọc mẫu. Nút micro xanh: tự đọc, ghi âm và chấm điểm phát âm. Điền thông tin của bạn để mẫu câu tự điền vào chỗ trống.</p>
+ <p class="note">Câu mẫu theo chính tả Anh–Anh (programme, centre, organisation) như văn bản của Chính phủ Singapore. Mục cuối “Tránh dịch từng chữ” gom các lỗi người Việt hay mắc.</p>
+ <p class="note">Không nghe thấy tiếng? Gạt tắt chế độ im lặng ở cạnh iPhone và tăng âm lượng.</p>
+ <details class="box"><summary>Thông tin của tôi</summary>
+  <div class="prof">
+   <label>Họ tên (viết không dấu)<input class="inp" id="p-name" placeholder="Long Dinh"></label>
+   <label>Chức vụ (tiếng Anh)<input class="inp" id="p-role" placeholder="a policy officer"></label>
+   <label>Sở / đơn vị (tiếng Anh)<input class="inp" id="p-dept" placeholder="Industry and Trade"></label>
+   <label>Mảng phụ trách (tiếng Anh)<input class="inp" id="p-focus" placeholder="developing high-quality human resources for industry and trade"></label>
+   <label>Khách sạn<input class="inp" id="p-hotel" placeholder="tên khách sạn"></label>
+  </div>
+ </details>
+ <div class="rate">Giọng <select id="voice"><option value="">Tự chọn (Anh–Anh)</option></select> Tốc độ <select id="rate"><option value=".8">Chậm</option><option value=".9">Vừa</option><option value="1" selected>Tự nhiên</option></select><span id="ttsMsg"></span></div>
+ <div class="chips" id="pCats"></div>
+ <div id="phr"></div>
+ <details class="box" id="myBox"><summary>Thêm câu của tôi</summary>
+  <form id="addPh" style="display:grid;gap:8px;padding-bottom:12px">
+   <input class="inp" id="addPhEn" placeholder="Câu tiếng Anh" lang="en" maxlength="400" autocapitalize="sentences">
+   <input class="inp" id="addPhVi" placeholder="Ghi chú tiếng Việt (không bắt buộc)" maxlength="200">
+   <button class="btn ok">Lưu vào nhóm “Của tôi”</button>
+  </form>
+ </details>
+</section>
+
+<section class="view" id="v-voc">
+ <h1 style="font-size:clamp(26px,7vw,36px)">Từ vựng</h1>
+ <p class="lead">45 thuật ngữ, 3 nhóm. Chạm thẻ để lật, đánh dấu từ đã thuộc.</p>
+ <div class="chips" id="vCats"></div>
+ <button class="card" id="card" aria-live="polite"></button>
+ <div class="row">
+  <button class="btn" id="vPrev">Trước</button>
+  <button class="btn pri" id="vSay">Nghe</button>
+  <button class="btn" id="vNext">Tiếp</button>
+ </div>
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <button class="btn" id="vAgain">Ôn lại</button>
+  <button class="btn ok" id="vKnow">Đã thuộc</button>
+ </div>
+ <div class="row" style="grid-template-columns:1fr"><button class="btn" id="vPr" style="color:var(--sea);border-color:var(--sea)">Luyện phát âm từ này</button></div>
+ <div class="cnt"><span id="vPos"></span><span id="vKnown"></span></div>
+ <details class="box"><summary>Xem cả danh sách</summary><table class="vlist" id="vTable"></table></details>
+</section>
+
+<section class="view" id="v-rp">
+ <h1 style="font-size:clamp(26px,7vw,36px)">Nhập vai</h1>
+ <p class="lead">App đọc lời đối phương. Câu của bạn bị làm mờ: tự nói trước, rồi chạm để kiểm tra.</p>
+ <div class="chips" id="rCats"></div>
+ <label style="display:flex;gap:10px;align-items:center;font-size:15px;margin:4px 0 8px"><input type="checkbox" id="hide" checked style="width:22px;height:22px;accent-color:var(--red)">Che câu của tôi</label>
+ <div id="rp"></div>
+</section>
+
+<section class="view" id="v-me">
+ <h1 style="font-size:clamp(26px,7vw,36px)">Tiến độ</h1>
+ <div class="big"><div><b id="sTask">0</b><span>việc đã xong</span></div><div><b id="sWord">0</b><span>từ đã thuộc</span></div><div><b id="sDay">0</b><span>ngày hoàn thành</span></div><div><b id="sPr">–</b><span id="sPrL">điểm phát âm TB</span></div></div>
+ <h2 class="sec">Tự chấm điểm 1–5</h2>
+ <p class="lead">Chấm lần 1 ngày 11/12 (trước khi bay), lần 2 ngày 22/12 (cuối khóa).</p>
+ <div class="seg"><button class="chip on" data-r="a">Lần 1 · 11/12</button><button class="chip" data-r="b">Lần 2 · 22/12</button></div>
+ <div id="skills"></div>
+
+ <h2 class="sec">Sao lưu tiến độ</h2>
+ <p class="lead">Tiến độ lưu ngay trên iPhone. App cài trên màn hình chính và trang mở trong Safari lưu riêng nhau. Sao lưu ra file để chuyển máy hoặc phòng khi xóa dữ liệu Safari.</p>
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <button class="btn" id="bkOut">Xuất file sao lưu</button>
+  <label class="btn" for="bkIn" style="display:grid;place-items:center;cursor:pointer">Nhập từ file</label>
+ </div>
+ <input type="file" id="bkIn" accept="application/json,.json" hidden>
+ <p class="note" id="bkMsg"></p>
+
+ <div class="tip"><b>Cài lên màn hình chính iPhone:</b> mở trang này bằng <b>Safari</b>, chạm nút Chia sẻ, chọn “Thêm vào MH chính”. App chạy toàn màn hình, không cần mạng sau lần mở đầu tiên.</div>
+ <div class="tip"><b>Phiên bản</b> <span id="ver"></span>. Khi có bản mới, app tự tải và hiện nút “Cập nhật”.</div>
+ <button class="go" id="reset" style="color:var(--red)">Xóa toàn bộ tiến độ</button>
+ <div id="confirm" hidden class="tip">Chắc chắn xóa? <button class="go" id="yes" style="color:var(--red)">Xóa</button> <button class="go" id="no">Hủy</button></div>
+</section>
+
+<section class="view ref" id="v-ref">
+ <h1 style="font-size:clamp(26px,7vw,36px)">Cẩm nang</h1>
+ <p class="lead">Kiến thức nền của khóa học, theo tài liệu Chương trình luyện giao tiếp.</p>
+
+ <details class="r" open><summary>Về khóa học</summary><div class="in">
+  <p>Công văn 9240/SNV-TDĐT ngày 30/11/2026 của Sở Nội vụ Hà Nội cử 17 công chức (8 lãnh đạo cấp phòng, 9 chuyên viên) sang Singapore 12 ngày, từ 12/12 đến 23/12/2026.</p>
+  <div class="scroll"><table><tbody>
+  <tr><th>Lớp</th><td>Nâng cao kỹ năng hoạch định chính sách phát triển nguồn nhân lực chất lượng cao</td></tr>
+  <tr><th>Căn cứ</th><td>Quyết định 6463/QĐ-UBND ngày 26/12/2025</td></tr>
+  <tr><th>Điều kiện</th><td>Điều 28 Nghị định 171/2025/NĐ-CP</td></tr>
+  <tr><th>Hình thức</th><td>Học chuyên đề; trao đổi với chuyên gia, nhà quản lý, nhà khoa học; khảo sát mô hình thực tiễn; thảo luận nhóm, tọa đàm</td></tr>
+  <tr><th>Đầu ra</th><td>Báo cáo thu hoạch nộp trước khi kết thúc khóa</td></tr>
+  <tr><th>Đơn vị cử</th><td>VP UBND TP, Ban Pháp chế HĐND TP, 11 Sở, BQL các khu CNC và KCN, Trung tâm Phục vụ HCC</td></tr>
+  </tbody></table></div>
+  <p>Bốn kỹ năng cần luyện: nghe giảng, hỏi chuyên gia, thảo luận nhóm, trình bày kinh nghiệm của Hà Nội.</p>
+  <p><b>Ngôn ngữ và phiên dịch:</b> Công văn không ghi lớp giảng bằng tiếng gì hay có phiên dịch không. Các khóa thuộc Singapore Cooperation Programme dạy bằng tiếng Anh, không có phiên dịch, và yêu cầu học viên thành thạo tiếng Anh. Lớp đặt hàng riêng cho một đoàn thì tùy hợp đồng giữa bên đặt hàng và đơn vị đào tạo. Hỏi Sở Nội vụ (đầu mối ghi trong Công văn) trước khi bay. Kể cả có phiên dịch, giờ giải lao, khảo sát thực tế và giao lưu vẫn diễn ra bằng tiếng Anh.</p>
+ </div></details>
+
+ <details class="r"><summary>Văn bản phía Việt Nam</summary><div class="in">
+  <p>Vuốt ngang để xem đủ cột. Tên tiếng Anh dùng khi nói với giảng viên Singapore.</p>
+  <div class="scroll"><table class="law"><thead><tr><th>Số hiệu</th><th>Cơ quan ban hành</th><th>Ngày ban hành</th><th>Hiệu lực / tình trạng</th><th>Nội dung chính liên quan</th><th>Tên tiếng Anh nên dùng</th><th>Link nguồn chính thống</th></tr></thead><tbody>
+  <tr><td><b>Luật 80/2025/QH15 (Luật Cán bộ, công chức)</b></td><td>Quốc hội</td><td style="white-space:nowrap">24/6/2025</td><td>Hiệu lực 01/7/2025; chưa thấy văn bản sửa đổi trên vanban.chinhphu.vn</td><td>Điều 28: trách nhiệm của cơ quan, đơn vị trong đào tạo, bồi dưỡng công chức; Điều 29: trách nhiệm, quyền lợi của công chức khi được đào tạo, bồi dưỡng</td><td><i>Law on Cadres and Civil Servants (Law No. 80/2025/QH15)</i></td><td><a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=214576" target="_blank" rel="noopener">vanban.chinhphu.vn</a></td></tr>
+  <tr><td><b>Nghị định 171/2025/NĐ-CP</b></td><td>Chính phủ</td><td style="white-space:nowrap">30/6/2025</td><td>Hiệu lực 01/7/2025; thay Nghị định 101/2017 và 89/2021; được hướng dẫn bởi Thông tư 03/2026/TT-BNV</td><td>Quy định về đào tạo, bồi dưỡng công chức. Điều 27: yêu cầu bồi dưỡng ở nước ngoài; Điều 28: điều kiện (còn đủ 18 tháng công tác với khóa dưới 1 tháng; hoàn thành tốt nhiệm vụ năm trước; không đang bị xem xét kỷ luật…)</td><td><i>Decree 171/2025/ND-CP on civil service training</i></td><td><a href="https://vbpl.vn/TW/Lists/vbpq/Attachments/179122/171_2025_ND-CP_663215.doc" target="_blank" rel="noopener">vbpl.vn</a></td></tr>
+  <tr><td><b>Thông tư 03/2026/TT-BNV</b></td><td>Bộ Nội vụ</td><td style="white-space:nowrap">26/3/2026</td><td>Hiệu lực 15/5/2026 (Điều 37 khoản 1)</td><td>Hướng dẫn Nghị định 171: chứng chỉ bồi dưỡng; đoàn bồi dưỡng ở nước ngoài (Điều 11–13: trưởng đoàn báo cáo trong 15 ngày, cá nhân nộp báo cáo trong 10 ngày sau khi về); đánh giá chất lượng bồi dưỡng thang 1–5</td><td><i>Circular 03/2026/TT-BNV guiding Decree 171</i></td><td><a href="https://hcma.vn/noidung/Lists/ListTinTuc/Attachments/21014/Th%C3%B4ng%20t%C6%B0%20s%E1%BB%91%2003.2026.TT-BNV.pdf" target="_blank" rel="noopener">hcma.vn (Học viện CTQG HCM)</a></td></tr>
+  <tr><td><b>Luật 02/2026/QH16 (Luật Thủ đô)</b></td><td>Quốc hội (khóa XVI, kỳ họp thứ nhất)</td><td style="white-space:nowrap">23/4/2026</td><td>Hiệu lực 01/7/2026; thay Luật Thủ đô 39/2024/QH15</td><td>Điều 16: HĐND TP quyết định học bổng, hỗ trợ học tập, nghiên cứu ở nước ngoài; Điều 25: thu hút, trọng dụng, đào tạo, bồi dưỡng nguồn nhân lực chất lượng cao, kể cả đào tạo ở nước ngoài</td><td><i>Law on the Capital (Law No. 02/2026/QH16)</i></td><td><a href="https://congbao.chinhphu.vn/van-ban/luat-so-02-2026-qh16-469529.htm" target="_blank" rel="noopener">Công báo</a><br><a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=218093&amp;classid=1&amp;orggroupid=1" target="_blank" rel="noopener">vanban.chinhphu.vn</a></td></tr>
+  <tr><td><b>Nghị quyết 57/2026/NQ-HĐND</b></td><td>HĐND TP Hà Nội</td><td style="white-space:nowrap">15/6/2026</td><td>Hiệu lực 01/7/2026 (theo cổng Ban QL các khu CNC và KCN Hà Nội; chưa đọc được toàn văn nghị quyết)</td><td>Quy định một số chính sách phát triển nguồn nhân lực chất lượng cao của TP Hà Nội</td><td><i>Resolution 57/2026/NQ-HDND on developing high-quality human resources</i></td><td><a href="http://hhtip.hanoi.gov.vn/vi/thong-tin-kh-cn/ha-noi-gan-dao-tao-tien-si-voi-giai-quyet-bai-toan-lon-cua-thanh-pho-572.html" target="_blank" rel="noopener">hhtip.hanoi.gov.vn</a></td></tr>
+  <tr><td><b>Kế hoạch 276/KH-UBND</b></td><td>UBND TP Hà Nội</td><td style="white-space:nowrap">14/7/2026</td><td>Đang triển khai (theo hhtip.hanoi.gov.vn; chưa đọc được toàn văn kế hoạch)</td><td>Triển khai Nghị quyết 57/2026/NQ-HĐND</td><td><i>Plan 276/KH-UBND implementing Resolution 57</i></td><td><a href="http://hhtip.hanoi.gov.vn/vi/thong-tin-kh-cn/ha-noi-gan-dao-tao-tien-si-voi-giai-quyet-bai-toan-lon-cua-thanh-pho-572.html" target="_blank" rel="noopener">hhtip.hanoi.gov.vn</a></td></tr>
+  <tr><td><b>Nghị quyết 92/2026/NQ-HĐND</b></td><td>HĐND TP Hà Nội</td><td style="white-space:nowrap">27/01/2026</td><td>Ngày hiệu lực chưa kiểm chứng được từ nguồn chính thống (bản PDF trên cổng chính thống là ảnh quét, không đọc được)</td><td>Cơ chế, chính sách thu hút và trọng dụng người có tài năng</td><td><i>Resolution No. 92/2026/NQ-HDND on mechanisms and policies to attract and make effective use of talented people</i></td><td><a href="https://english.hanoi.gov.vn/direction-of-hanoi-peoples-committee/hanoi-promotes-regulations-and-policies-to-attract-talented-people-2655260310211359281.htm" target="_blank" rel="noopener">english.hanoi.gov.vn</a><br><a href="http://hhtip.hanoi.gov.vn/tin-tuc/ban-quan-ly-cac-khu-cong-nghe-cao-va-khu-cong-nghiep-thanh-pho-ha-noi-quan-triet-trien-khai-thuc-hien-nghi-quyet-so-92-2026-nq-hdnd-ve-co-che-chinh-sach-thu-hut-trong-dung-nguoi-co-tai-nang-2694.html" target="_blank" rel="noopener">hhtip.hanoi.gov.vn</a></td></tr>
+  <tr><td><b>Kế hoạch 92/KH-UBND</b></td><td>UBND TP Hà Nội</td><td style="white-space:nowrap">09/3/2026</td><td>Đang triển khai</td><td>Triển khai Nghị quyết 92/2026/NQ-HĐND (phụ lục chỉ tiêu, nhiệm vụ)</td><td><i>Plan No. 92/KH-UBND</i></td><td><a href="https://english.hanoi.gov.vn/direction-of-hanoi-peoples-committee/hanoi-promotes-regulations-and-policies-to-attract-talented-people-2655260310211359281.htm" target="_blank" rel="noopener">english.hanoi.gov.vn</a><br><a href="https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/3/9/KH-92-2026-PL.pdf" target="_blank" rel="noopener">Phụ lục (datafiles.hanoi.gov.vn)</a></td></tr>
+  <tr><td><b>Quyết định 6463/QĐ-UBND</b></td><td>UBND TP Hà Nội</td><td style="white-space:nowrap">26/12/2025 (theo Công văn 9240/SNV-TDĐT)</td><td>Chưa có bản gốc; trích yếu lấy từ Công văn của Sở Nội vụ. Chưa tìm thấy trên cổng của Thành phố</td><td>Giao chỉ tiêu kế hoạch đào tạo, bồi dưỡng cán bộ, công chức, viên chức và đối tượng khác khối chính quyền TP Hà Nội năm 2026; trong đó giao Sở Nội vụ tổ chức lớp “Nâng cao kỹ năng hoạch định chính sách phát triển nguồn nhân lực chất lượng cao” tại Singapore</td><td><i>Decision 6463/QD-UBND</i></td><td><i>chưa kiểm chứng được từ nguồn chính thống</i></td></tr>
+  <tr><td><b>Nghị quyết 57-NQ/TW</b></td><td>Bộ Chính trị</td><td style="white-space:nowrap">22/12/2024</td><td>Có hiệu lực từ ngày ký</td><td>Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia; nền tảng cho chính sách nhân tài</td><td><i>Politburo Resolution 57-NQ/TW on breakthroughs in science, technology, innovation and national digital transformation</i></td><td><a href="https://tulieuvankien.dangcongsan.vn/he-thong-van-ban/van-ban-cua-dang/nghi-quyet-so-57-nqtw-ngay-22122024-cua-bo-chinh-tri-ve-dot-pha-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-11162" target="_blank" rel="noopener">tulieuvankien.dangcongsan.vn</a></td></tr>
+  </tbody></table></div>
+  <p class="note">Kiểm chứng ngày 09/12/2026; đối chiếu bản gốc cho Luật Cán bộ, công chức, Nghị định 171, Thông tư 03/2026, Luật Thủ đô. Văn bản ghi “chưa kiểm chứng được từ nguồn chính thống” cần hỏi lại Sở Nội vụ trước khi trích dẫn.</p>
+  <h3 style="font-size:17px;margin:18px 0 6px">Nội dung các điều liên quan</h3>
+  <p class="note">Điều ghi “(nguyên văn)” được chép từ bản gốc. Phần còn lại là tóm lược, cần đối chiếu link nguồn trước khi trích dẫn.</p>
+  <div id="laws"></div>
+ </div></details>
+
+ <details class="r"><summary>Singapore cần biết</summary><div class="in">
+  <ul>
+  <li><b>SkillsFuture</b> – phong trào học tập suốt đời; năm 2025 hơn 600.000 người học các khóa do MOE và SkillsFuture Singapore hỗ trợ.</li>
+  <li><b>SWDA (Skills and Workforce Development Agency)</b> – sáp nhập SkillsFuture Singapore và Workforce Singapore, chính thức từ 01/7/2026, do MOM và MOE cùng giám sát. Dự luật SWDA được trình đọc lần hai tại Quốc hội Singapore ngày 05/5/2026 (Bộ trưởng Tan See Leng). Đáng hỏi về phối hợp đào tạo – việc làm.</li>
+  <li><b>Budget 2026</b> – trợ cấp đào tạo giữa sự nghiệp cho công dân từ 40 tuổi; Workforce Development Grant hỗ trợ doanh nghiệp tới 70% chi phí tái thiết kế công việc.</li>
+  <li><b>AI-ready workforce</b> – công cụ tự đánh giá mức sẵn sàng AI trên MySkillsFuture.</li>
+  <li><b>ONE Pass (AI and Tech)</b> – thay Tech.Pass, nhận hồ sơ từ 28/01/2027.</li>
+  <li><b>Đơn vị đào tạo có thể gặp:</b> Civil Service College, Temasek Foundation, NTU (Nanyang Centre for Public Administration), Singapore Cooperation Programme.</li>
+  </ul>
+ </div></details>
+
+ <details class="r"><summary>Thủ tục nhập cảnh</summary><div class="in">
+  <ul>
+  <li>Công dân Việt Nam miễn thị thực tối đa 30 ngày: hộ chiếu còn hạn ít nhất 6 tháng, có vé khứ hồi, chứng minh được tài chính.</li>
+  <li>Khai <b>SG Arrival Card</b> trong vòng 3 ngày trước khi đến (từ 09/12 cho chuyến bay 12/12) qua trang ICA hoặc ứng dụng MyICA.</li>
+  <li>Khai SG Arrival Card <b>miễn phí</b>. Chỉ khai trên trang ica.gov.sg (hoặc ứng dụng MyICA); tránh các trang thu phí “khai hộ”.</li>
+  <li>Mang theo: hộ chiếu, vé khứ hồi, xác nhận SG Arrival Card, tên và địa chỉ khách sạn.</li>
+  </ul>
+ </div></details>
+
+ <details class="r"><summary>Mục tiêu và nguyên tắc luyện</summary><div class="in">
+  <p>Sau 16 ngày: giới thiệu bản thân và chính sách Hà Nội trong 2 phút, đặt câu hỏi rõ ràng với chuyên gia, tham gia thảo luận nhóm, trình bày báo cáo thu hoạch ngắn bằng tiếng Anh. Mỗi ngày 45–60 phút.</p>
+  <ol style="margin:0 0 10px;padding-left:20px">
+  <li><b>Chuẩn bị nội dung trước, rồi mới luyện ngôn ngữ.</b> Viết sẵn câu trả lời cho những gì chắc chắn sẽ bị hỏi.</li>
+  <li><b>Nói to, ghi âm, nghe lại.</b></li>
+  <li><b>Luyện theo cặp trong đoàn.</b> Ghép lãnh đạo với chuyên viên để luyện hỏi đáp.</li>
+  <li><b>Ưu tiên rõ ràng hơn hoàn hảo.</b> Câu ngắn, nói chậm.</li>
+  </ol>
+  <div class="scroll"><table><thead><tr><th>Giai đoạn</th><th>Thời gian</th><th>Trọng tâm</th></tr></thead><tbody>
+  <tr><td>Tăng tốc</td><td style="white-space:nowrap">08–11/12</td><td>Giới thiệu bản thân, từ vựng, câu hỏi chuẩn bị sẵn</td></tr>
+  <tr><td>Thích nghi</td><td style="white-space:nowrap">12–14/12</td><td>Sân bay, khách sạn, khai giảng, nghe giọng Singapore</td></tr>
+  <tr><td>Chuyên sâu</td><td style="white-space:nowrap">15–20/12</td><td>Hỏi chuyên gia, thảo luận nhóm, khảo sát thực tế</td></tr>
+  <tr><td>Tổng kết</td><td style="white-space:nowrap">21–23/12</td><td>Báo cáo thu hoạch, cảm ơn, kết nối sau khóa</td></tr>
+  </tbody></table></div>
+ </div></details>
+
+ <details class="r"><summary>Nhịp luyện mỗi ngày ở Singapore</summary><div class="in">
+  <div class="scroll"><table><thead><tr><th>Khi nào</th><th>Làm gì</th><th>Bao lâu</th></tr></thead><tbody>
+  <tr><td>Sáng, trước giờ học</td><td>Đọc lại chủ đề hôm nay, viết sẵn 2 câu hỏi</td><td style="white-space:nowrap">15–20 phút</td></tr>
+  <tr><td>Trong giờ học</td><td>Ghi chú: ý chính – số liệu – áp dụng cho Hà Nội</td><td>Cả buổi</td></tr>
+  <tr><td>Giải lao, ăn trưa</td><td>Bắt chuyện với giảng viên hoặc học viên khác</td><td style="white-space:nowrap">5–10 phút</td></tr>
+  <tr><td>Tối</td><td>Nhật ký 5 câu tiếng Anh; ghi 5 từ mới</td><td style="white-space:nowrap">20 phút</td></tr>
+  </tbody></table></div>
+  <p>Mục tiêu: mỗi buổi chuyên đề đặt 1 câu hỏi; mỗi buổi thảo luận nói ít nhất 3 lần; mỗi chuyến khảo sát xin 1 danh thiếp hoặc email.</p>
+ </div></details>
+
+ <details class="r"><summary>Lưu ý văn hóa giao tiếp</summary><div class="in">
+  <ul>
+  <li>Người Singapore đúng giờ, nói thẳng, đi vào việc nhanh; câu trả lời ngắn gọn được đánh giá cao.</li>
+  <li>Gọi giảng viên bằng chức danh và họ (Dr Tan, Mr Lim) cho đến khi họ mời gọi tên.</li>
+  <li>Đưa và nhận danh thiếp bằng hai tay, đọc qua trước khi cất.</li>
+  <li>Giọng Singapore nói nhanh, hay bỏ âm cuối; “Can or not?” nghĩa là “Có được không?”.</li>
+  <li>Tránh bình luận chính trị nội bộ Singapore; chủ đề an toàn là đồ ăn, thời tiết, giao thông, giáo dục.</li>
+  </ul>
+ </div></details>
+
+ <details class="r"><summary>Nguồn tham khảo</summary><div class="in">
+  <p>Tiếng Anh, nên đọc trước (cũng là bài luyện nghe đọc):</p>
+  <ul>
+  <li><a href="https://www.mom.gov.sg/newsroom/press-releases/2026/0505-factsheet-on-swda" target="_blank" rel="noopener">MOM – Factsheet về SWDA</a></li>
+  <li><a href="https://www.mom.gov.sg/newsroom/speeches/2026/0505-2r-swda-bill" target="_blank" rel="noopener">MOM – Phát biểu đọc lần hai dự luật SWDA (05/5/2026)</a></li>
+  <li><a href="https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration" target="_blank" rel="noopener">ICA – SG Arrival Card</a></li>
+  <li><a href="https://www.mom.gov.sg/newsroom/press-releases/2026/0303-partnering-businesses-and-workers-to-thrive-in-a-changed-world" target="_blank" rel="noopener">MOM – Partnering businesses and workers (COS 2026)</a></li>
+  <li><a href="https://www.moe.gov.sg/news/speeches/20260303-moe-committee-of-supply-debate-2026-response-by-senior-minister-of-state-for-education-janil-puthucheary" target="_blank" rel="noopener">MOE – Phát biểu COS 2026 về SkillsFuture</a></li>
+  <li><a href="https://www.singaporebudget.gov.sg/highlights/building-a-resilient-and-skilled-workforce" target="_blank" rel="noopener">Singapore Budget 2026 – Skilled workforce</a></li>
+  <li><a href="https://www.skillsfuture.gov.sg/budget" target="_blank" rel="noopener">SkillsFuture – COS Highlights 2026</a></li>
+  <li><a href="https://taxnews.ey.com/news/2026-1975-singapore-to-open-applications-for-the-new-one-pass-ai-and-tech-track-from-28-january-2027" target="_blank" rel="noopener">EY – ONE Pass (AI and Tech)</a></li>
+  <li><a href="https://english.hanoi.gov.vn/direction-of-hanoi-peoples-committee/hanoi-promotes-regulations-and-policies-to-attract-talented-people-2655260310211359281.htm" target="_blank" rel="noopener">Hanoi Portal – Resolution 92 on talent</a></li>
+  <li><a href="https://english.luatvietnam.vn/law-on-the-capital-of-the-national-assembly-dated-april-23-2026-no-02-2026-qh16-434057-doc1.html" target="_blank" rel="noopener">Law on the Capital 2026 (bản tiếng Anh)</a></li>
+  </ul>
+  <p>Văn bản trong nước:</p>
+  <ul>
+  <li><a href="https://luatvietnam.vn/tin-van-ban-moi/dieu-kien-cu-cong-chuc-di-boi-duong-o-nuoc-ngoai-tu-01-7-2025-186-103102-article.html" target="_blank" rel="noopener">Nghị định 171/2025/NĐ-CP – điều kiện bồi dưỡng ở nước ngoài</a></li>
+  <li><a href="https://luatvietnam.vn/chinh-sach/ke-hoach-276-kh-ubnd-ha-noi-trien-khai-nghi-quyet-57-2026-nq-hdnd-phat-trien-nguon-nhan-luc-chat-luong-cao-440462-d2.html" target="_blank" rel="noopener">Kế hoạch 276/KH-UBND triển khai Nghị quyết 57/2026</a></li>
+  <li><a href="https://www.vietnamairlines.com/dk/en/travel-information/travel-advice/for-flights-from-Vietnam-to-other-countries/Singapore" target="_blank" rel="noopener">Vietnam Airlines – Hướng dẫn bay đi Singapore</a></li>
+  </ul>
+ </div></details>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Mục"><div class="wrap">
+ <button data-v="today"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hôm nay</button>
+ <button data-v="phr"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Mẫu câu</button>
+ <button data-v="voc"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="18" rx="2"/><path d="M8 3v18M20 7v12"/></svg>Từ vựng</button>
+ <button data-v="rp"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3.5 3-6 6-6s6 2.5 6 6M14 20c0-2.5 1.5-4.5 3-4.5s4 1.6 4 4.5"/></svg>Nhập vai</button>
+ <button data-v="ref"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></svg>Cẩm nang</button>
+ <button data-v="me"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tiến độ</button>
+</div></nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Luyện phát âm">
+ <div class="sh">
+  <div class="shh"><h2 style="font-size:22px">Luyện phát âm</h2><button class="btn" id="shX" style="min-height:40px;padding:8px 14px">Đóng</button></div>
+  <div class="tgt" id="shT"></div>
+  <div class="step">1. Nghe mẫu <span>· nhắc lại theo 2–3 lần</span></div>
+  <div class="row"><button class="btn pri" id="shListen">Nghe giọng mẫu</button><button class="btn" id="shSlow">Nghe chậm</button></div>
+  <div class="step">2. Ghi âm giọng bạn <span>· nghe lại, so với mẫu</span></div>
+  <div class="row"><button class="btn" id="shRecBtn">Ghi âm</button><label class="btn" for="shRec" id="shRecFile">Quay video tự đọc</label></div>
+  <input type="file" id="shRec" accept="video/*" capture="user" hidden>
+  <div class="mine" id="shMine"></div>
+  <div class="step">3. Chấm điểm <span>· máy nghe bạn nói thành chữ</span></div>
+  <p class="note" id="shHow">Bấm “Bấm để nói” rồi đọc to câu mẫu. Nếu iPhone không cho dùng micro trong app, chạm vào ô dưới và dùng micro của bàn phím (bàn phím English).</p>
+  <div class="row"><button class="btn" id="shMic">Bấm để nói</button></div>
+  <p class="note" id="shMsg" hidden></p>
+  <textarea id="shIn" placeholder="Câu bạn vừa đọc sẽ hiện ở đây" autocapitalize="sentences" spellcheck="false" lang="en"></textarea>
+  <div class="row"><button class="btn ok" id="shCheck">Chấm điểm</button></div>
+  <div id="shRes"></div>
+  <details class="box"><summary>Bật đọc chính tả tiếng Anh trên iPhone</summary><p style="margin:0 0 12px;font-size:15px">Cài đặt → Cài đặt chung → Bàn phím: bật <b>Đọc chính tả</b>, và thêm bàn phím <b>English</b>. Khi luyện, chạm biểu tượng quả địa cầu để chuyển sang bàn phím English rồi mới chạm micro. iPhone ghi lại đúng những gì nó nghe được, nên từ nào bị ghi sai là từ bạn cần sửa phát âm.</p></details>
+ </div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="toastB" hidden>Cập nhật</button></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
